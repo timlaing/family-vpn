@@ -1,0 +1,33 @@
+# Dev/test dependencies are declared only in requirements-dev.txt. The
+# setuptools dynamic link below exposes them as this project's `dev` extra,
+# so `.[dev]` (used by prek's isolated python hooks and by
+# `uv run --active --with .[dev]`) always resolves to that one file instead
+# of a second copy of the list. This repository is a HACS/Supervisor add-on,
+# not a published package: packages = [] disables setuptools auto-discovery
+# and [tool.uv] package = false stops uv from installing the project itself.
+# Pytest settings stay in pytest.ini, which remains their single source.
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "family-vpn-dev"
+description = "Dev/test extra for the Family VPN application"
+version = "0.0.0"
+requires-python = ">=3.12,<3.15"
+dynamic = ["optional-dependencies"]
+
+[tool.setuptools]
+packages = []
+
+[tool.setuptools.dynamic]
+optional-dependencies = {dev = {file = ["requirements-dev.txt"]}}
+
+[tool.uv]
+package = false
+# The dev extra is loaded from a file outside pyproject.toml; list it as a
+# cache key so uv rebuilds cached project metadata when the pins change.
+cache-keys = [
+    {file = "pyproject.toml"},
+    {file = "requirements-dev.txt"},
+]

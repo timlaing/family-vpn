@@ -1,6 +1,7 @@
 .DS_Store
 
 .venv/
+*.egg-info/
 __pycache__/
 *.sqlite*
 .env
@@ -26,3 +27,7 @@ htmlcov/
 
 # Local hook caches
 .prek-cache/
+
+# Generated locally by uv from requirements-dev.txt (via pyproject.toml's
+# dynamic dev extra); requirements-dev.txt is the committed source.
+/uv.lock

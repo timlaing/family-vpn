@@ -38,10 +38,10 @@ The native app requires HTTPS. For a real device, deploy behind your trusted HTT
 
 ## Test
 
-Install the separate test dependencies; production images do not include pytest.
+Install the single hand-maintained development dependency list; production images do not include pytest. `pyproject.toml` exposes the same file as the `dev` extra, which is what prek's isolated test hook uses.
 
 ```sh
-.venv/bin/python -m pip install -r requirements-test.txt
+.venv/bin/python -m pip install -r requirements-dev.txt
 .venv/bin/python -m pytest -v
 ```
 

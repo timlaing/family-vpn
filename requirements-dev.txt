@@ -1,3 +1,58 @@
--r requirements-test.txt
--r requirements-coverage.lock
--r requirements-tools.lock
+# Single hand-maintained source for every development/test dependency.
+#
+# pyproject.toml exposes this file as the project's `dev` extra through
+# setuptools dynamic metadata. That is what prek's isolated Python hooks use
+# (`uv run --active --with "{config_dir}[dev]" ...`), and it is also what
+# `pip install -r requirements-dev.txt` installs. Dependabot's pip ecosystem
+# maintains this one file; there is no generated hook-dependency block and no
+# sync script.
+#
+# The runtime pins below must bump together with requirements.lock and its
+# byte-identical add-on copies (family_vpn/requirements.lock and
+# family_vpn/requirements.txt), which carry the hashes used by container
+# builds. They are listed here explicitly because the dev extra must be a
+# plain requirement list: setuptools cannot parse "-r" includes or "--hash"
+# lines in a dynamically loaded file.
+
+# Runtime libraries (the test suite imports the application)
+anyio==4.15.1
+blinker==1.9.0
+certifi==2026.10.18
+cffi==2.1.1
+click==8.5.0
+cryptography==50.0.2
+Flask==3.1.3
+Flask-WTF==1.3.0
+gunicorn==26.2.0
+h11==0.16.0
+h2==4.4.1
+hpack==4.2.0
+httpcore==1.0.9
+httpx==0.28.1
+hyperframe==6.1.0
+idna==3.20
+itsdangerous==2.2.0
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+packaging==26.3
+pycparser==3.1
+qrcode==8.2
+typing_extensions==4.16.0
+Werkzeug==3.1.9
+WTForms==3.2.2
+
+# Test runner and plugins (previously pulled in through requirements-pytest.lock)
+iniconfig==2.3.1
+pluggy==1.6.0
+Pygments==2.21.0
+pytest==9.1.1
+
+# Coverage (previously pulled in through requirements-coverage.lock)
+coverage==7.16.2
+
+# Repository tooling (previously pulled in through requirements-tools.lock)
+prek==0.5.5
+
+# Hook-tool pins: keep these in step with the revs in .pre-commit-config.yaml
+ruff==0.16.10
+yamllint==1.38.0
