@@ -28,6 +28,5 @@ htmlcov/
 # Local hook caches
 .prek-cache/
 
-# Generated locally by uv from requirements-dev.txt (via pyproject.toml's
-# dynamic dev extra); requirements-dev.txt is the committed source.
-/uv.lock
+# uv.lock is committed: CI installs from it with `uv sync --locked`, while
+# requirements-dev.txt remains the single hand-maintained source of pins.

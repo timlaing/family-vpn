@@ -24,15 +24,17 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
           cache: pip
-          cache-dependency-path: requirements-dev.txt
-      - name: Install dev dependencies
+          cache-dependency-path: uv.lock
+      - name: Install locked dev dependencies
         run: |
-          python -m pip install --only-binary=:all: -r requirements-dev.txt
+          python -m pip install --only-binary :all: "uv==0.13.15"
+          # The dev extra is loaded dynamically from requirements-dev.txt (single source).
+          uv sync --locked --no-build --extra dev
       - name: Check environment and run isolated tests
         run: |
-          python -m pip check
-          python -m pytest -v
-          python -m compileall -q app.py wsgi.py setup_local.py family_vpn
+          uv pip check
+          .venv/bin/python -m pytest -v
+          .venv/bin/python -m compileall -q app.py wsgi.py setup_local.py family_vpn
       - name: Check patch whitespace
         run: git show --format= --check HEAD
   browser_themes:
@@ -46,9 +48,11 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.14'
-      - name: Install dev dependencies
+      - name: Install locked dev dependencies
         run: |
-          python -m pip install --only-binary=:all: -r requirements-dev.txt
+          python -m pip install --only-binary :all: "uv==0.13.15"
+          # The dev extra is loaded dynamically from requirements-dev.txt (single source).
+          uv sync --locked --no-build --extra dev
       - name: Install locked browser dependencies
         working-directory: tests/browser
         run: |
@@ -56,8 +60,6 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Check theme behavior, contrast, and responsive header
         working-directory: tests/browser
-        env:
-          BROWSER_TEST_PYTHON: python
         run: npm test
   worker_proxy:
     name: Cloudflare Worker proxy tests

@@ -8,6 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DEV_REQUIREMENTS = ROOT / "requirements-dev.txt"
+UV_LOCK = ROOT / "uv.lock"
 PYPROJECT = ROOT / "pyproject.toml"
 PREK_CONFIG = ROOT / ".pre-commit-config.yaml"
 
@@ -32,6 +33,18 @@ def test_dev_requirements_are_a_flat_explicit_list():
 def test_dev_requirements_have_no_duplicate_packages():
     names = [re.match(r"[A-Za-z0-9_.-]+", line).group(0).lower() for line in _dev_lines()]
     assert len(names) == len(set(names)), names
+
+
+def test_uv_lock_pins_every_dev_requirement():
+    lock = UV_LOCK.read_text(encoding="utf-8")
+    for line in _dev_lines():
+        if "==" not in line:
+            continue
+        name, version = line.split("==", 1)
+        normalized = name.replace("_", "-").lower()
+        assert re.search(
+            rf'name = "{re.escape(normalized)}"\nversion = "{re.escape(version)}"', lock
+        ), line
 
 
 def test_pyproject_links_dev_extra_to_the_single_file():

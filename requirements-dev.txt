@@ -2,10 +2,11 @@
 #
 # pyproject.toml exposes this file as the project's `dev` extra through
 # setuptools dynamic metadata. That is what prek's isolated Python hooks use
-# (`uv run --active --with "{config_dir}[dev]" ...`), and it is also what
-# `pip install -r requirements-dev.txt` installs. Dependabot's pip ecosystem
-# maintains this one file; there is no generated hook-dependency block and no
-# sync script.
+# (`uv run --active --with "{config_dir}[dev]" ...`), and CI installs the same
+# pins from the committed uv.lock via `uv sync --locked --extra dev`. Regenerate
+# that lock with `uv lock` whenever this file changes. Dependabot's pip
+# ecosystem maintains this one file; there is no generated hook-dependency
+# block and no sync script.
 #
 # The runtime pins below must bump together with requirements.lock and its
 # byte-identical add-on copies (family_vpn/requirements.lock and
