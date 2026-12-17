@@ -42,7 +42,8 @@ Install the single hand-maintained development dependency list; production image
 
 ```sh
 python3 -m pip install --only-binary :all: "uv==0.13.15"
-uv sync --locked --extra dev
+uv lock --check
+uv sync --frozen --no-build --extra dev
 .venv/bin/python -m pytest -v
 ```
 
