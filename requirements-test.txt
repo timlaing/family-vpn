@@ -1,2 +1,0 @@
--r requirements.lock
--r requirements-pytest.lock

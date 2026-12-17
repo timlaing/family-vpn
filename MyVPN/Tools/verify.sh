@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 watchdog_python="${WATCHDOG_PYTHON:-.venv/bin/python}"
 if [[ ! -x "$watchdog_python" ]]; then
-    echo 'Create a test environment with ../requirements-test.txt, or set WATCHDOG_PYTHON.' >&2
+    echo 'Create a test environment with ../../requirements-dev.txt, or set WATCHDOG_PYTHON.' >&2
     exit 1
 fi
 "$watchdog_python" -c 'import httpx, cryptography, pytest'

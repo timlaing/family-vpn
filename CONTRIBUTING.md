@@ -38,10 +38,12 @@ The native app requires HTTPS. For a real device, deploy behind your trusted HTT
 
 ## Test
 
-Install the separate test dependencies; production images do not include pytest.
+Install the single hand-maintained development dependency list; production images do not include pytest. `pyproject.toml` exposes the same file as the `dev` extra, which is what prek's isolated test hook uses, and `uv.lock` pins the resolved versions used by CI.
 
 ```sh
-.venv/bin/python -m pip install -r requirements-test.txt
+python3 -m pip install --only-binary :all: "uv==0.13.15"
+uv lock --check
+uv sync --frozen --no-build --extra dev
 .venv/bin/python -m pytest -v
 ```
 

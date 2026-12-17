@@ -1,6 +1,7 @@
 .DS_Store
 
 .venv/
+*.egg-info/
 __pycache__/
 *.sqlite*
 .env
@@ -26,3 +27,6 @@ htmlcov/
 
 # Local hook caches
 .prek-cache/
+
+# uv.lock is committed: CI installs from it with `uv sync --locked`, while
+# requirements-dev.txt remains the single hand-maintained source of pins.
