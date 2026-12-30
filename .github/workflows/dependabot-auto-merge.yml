@@ -9,7 +9,6 @@ on:
         "Auto label issues",
         "Auto label pull requests",
         "CI",
-        "Check prek dependency sync",
         "Close stale issues",
         "CodeQL",
         "Prek",
@@ -19,6 +18,7 @@ on:
         "Release Drafter",
         "Repository and Home Assistant lint",
         "SonarQube",
+        "Xcode",
       ]
     types: [completed]
   workflow_dispatch:
