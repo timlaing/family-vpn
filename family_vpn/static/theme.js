@@ -7,7 +7,9 @@
   try { preference = localStorage.getItem('family-vpn-theme') || 'system'; } catch (_) { /* Storage may be disabled. */ }
   if (!['system', 'light', 'dark'].includes(preference)) preference = 'system';
   const apply = () => {
-    root.dataset.theme = preference === 'system' ? (system.matches ? 'dark' : 'light') : preference;
+    let theme = preference;
+    if (theme === 'system') theme = system.matches ? 'dark' : 'light';
+    root.dataset.theme = theme;
   };
   apply();
   system.addEventListener('change', apply);
